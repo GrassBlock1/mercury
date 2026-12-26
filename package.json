@@ -1,7 +1,7 @@
 {
 	"name": "@grassblock/mercury",
 	"type": "module",
-	"version": "20261030",
+	"version": "20261226",
 	"private": true,
 	"license": "AGPL-3.0-or-later",
 	"scripts": {
@@ -11,22 +11,21 @@
 		"astro": "astro"
 	},
 	"dependencies": {
-		"@astrojs/cloudflare": "^14.4.9",
-		"@astrojs/markdown-satteri": "^0.4.10",
-		"@astrojs/mdx": "^8.1.6",
-		"@astrojs/node": "^11.1.14",
+		"@astrojs/cloudflare": "^15.0.0",
+		"@astrojs/markdown-satteri": "^0.5.1",
+		"@astrojs/mdx": "^8.2.1",
+		"@astrojs/node": "^11.2.2",
 		"@astrojs/partytown": "^2.1.9",
-		"@astrojs/rss": "^4.0.19",
-		"@astrojs/sitemap": "^3.7.6",
+		"@astrojs/rss": "^4.0.20",
+		"@astrojs/sitemap": "^3.7.8",
 		"@tiqian/core": "0.1.0-alpha.15",
 		"@tiqian/web-component": "0.1.0-alpha.15",
-		"artalk": "^2.10.1",
-		"astro": "^7.4.13",
-		"dompurify": "^3.5.0",
+		"artalk": "^2.11.0",
+		"astro": "^7.5.3",
 		"echarts": "6.1.0",
 		"giscus": "^1.6.0",
 		"ico-endec": "^0.1.6",
-		"katex": "^0.19.1",
+		"katex": "^0.19.2",
 		"reading-time": "^1.5.0",
 		"satteri": "^0.10.5",
 		"satteri-katex": "^0.1.1",
@@ -38,9 +37,9 @@
 	"devDependencies": {
 		"@azure/static-web-apps-cli": "^2.1.0",
 		"@biomejs/biome": "2.6.4",
-		"@milkdown/crepe": "^7.23.0",
-		"@types/node": "^22.20.7",
-		"@waline/client": "^3.16.2",
+		"@milkdown/crepe": "^7.27.0",
+		"@types/node": "^22.20.8",
+		"@waline/client": "3.17.0",
 		"baseline-browser-mapping": "2.11.0",
 		"cssnano": "^7.1.9"
 	}
