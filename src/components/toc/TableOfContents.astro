@@ -13,17 +13,26 @@ interface Props {
 const { headings } = Astro.props;
 ---
 <details>
-    <summary>{t('article.toc')}</summary>
+    <summary><span class="closed" aria-hidden="true">[+]</span><span class="open" aria-hidden="true">[-]</span> {t('article.toc')}</summary>
     <TOCBase headings={headings} />
 </details>
 
 <style>
     details {
-        margin: 0.5rem auto;
-        cursor: pointer;
-        padding: 0.5rem;
-        border: var(--accent-color) 0.1rem solid;
+        margin-block: 1.25rem;
+        border-block: 1px solid var(--border-color);
     }
+
+    summary {
+        padding-block: 0.5rem;
+        cursor: pointer;
+        list-style: none;
+    }
+
+    summary::-webkit-details-marker { display: none; }
+    summary span { color: var(--accent-color); }
+    .open, details[open] .closed { display: none; }
+    details[open] .open { display: inline; }
 
 </style>
 

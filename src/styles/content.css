@@ -1,0 +1,300 @@
+/* Content Container Styles */
+div.content {
+	margin: 1rem auto;
+	line-height: 1.65;
+
+	span.date {
+		color: var(--secondary-text-color);
+		font-size: 0.9rem;
+		font-weight: 300;
+		margin-bottom: 1.5rem;
+		display: block;
+	}
+
+	span.list-date {
+		color: var(--secondary-text-color);
+		font-size: 0.9rem;
+		font-weight: 300;
+		margin-bottom: 1.5rem;
+	}
+
+	span.draft-badge {
+		color: var(--secondary-text-color);
+		font-weight: 300;
+	}
+
+	:is(p, ul, ol, blockquote, figure, .post-table, .katex-display):where(
+			.content > *,
+			tiqian-prose > *,
+			blockquote > *
+		) {
+		margin-block: 0 0.3em;
+	}
+
+	:is(.content, tiqian-prose) > :first-child {
+		margin-block-start: 0;
+	}
+
+	hr {
+		border: 0;
+		border-block-start: 1px dashed var(--border-color);
+		margin-block: 1.5rem;
+	}
+
+	strong {
+		color: var(--header-color);
+	}
+
+	del {
+		color: var(--secondary-text-color);
+	}
+
+	:not(pre) > code {
+		font-family: var(--font-mono);
+		font-size: 0.92em;
+		padding: 0.08em 0.35em;
+		border: 1px solid var(--border-color);
+		background: color-mix(in srgb, var(--text-color) 7%, transparent);
+	}
+
+	div.expressive-code {
+		padding: 1rem 0;
+	}
+
+	pre:not(.astro-code) {
+		font-family: var(--font-mono);
+		padding: 0.875rem 1rem;
+		border: 1px solid var(--border-color);
+		background: color-mix(in srgb, var(--text-color) 5%, var(--bg-color));
+		margin-block: 0 0.3em;
+	}
+
+	pre code {
+		font-family: var(--font-mono);
+	}
+
+	kbd {
+		font-family: var(--font-mono);
+		font-size: 0.88em;
+		padding: 0.08em 0.35em;
+		border: 1px solid var(--border-color);
+		border-block-end-width: 2px;
+		background: color-mix(in srgb, var(--text-color) 5%, var(--bg-color));
+	}
+
+	mark {
+		background: color-mix(in srgb, var(--terminal-yellow) 32%, transparent);
+		color: var(--header-color);
+		padding: 0 0.15em;
+	}
+
+	:is(h1, h2, h3, h4, h5, h6):where(.content > *, tiqian-prose > *) {
+		margin-block: 1.75rem 0.5rem;
+		line-height: 1.3;
+		scroll-margin-block-start: 1rem;
+	}
+
+	h1:where(.content > *, tiqian-prose > *) {
+		font-size: 1.5rem;
+	}
+
+	h2:where(.content > *, tiqian-prose > *) {
+		font-size: 1.25rem;
+	}
+
+	h3:where(.content > *, tiqian-prose > *) {
+		font-size: 1.125rem;
+	}
+
+	:is(h4, h5, h6):where(.content > *, tiqian-prose > *) {
+		font-size: 1rem;
+	}
+
+	:is(ul, ol):where(.content > *, tiqian-prose > *, li > *, blockquote > *) {
+		padding-inline-start: 1.5em;
+		list-style-position: outside;
+	}
+
+	:is(ul, ol):where(.content > *, tiqian-prose > *, li > *, blockquote > *)
+		> li {
+		padding-inline-start: 0;
+		margin-block-end: 0.3em;
+		line-height: inherit;
+		list-style-position: outside;
+	}
+
+	li > p + p {
+		margin-block-start: 0.2em;
+	}
+
+	a {
+		text-decoration-line: underline;
+		text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+		text-decoration-thickness: 1px;
+		text-underline-offset: 0.18em;
+		text-decoration-skip-ink: auto;
+	}
+
+	a:hover {
+		text-decoration-color: currentColor;
+	}
+
+	blockquote:where(.content > *, tiqian-prose > *) {
+		border-inline-start: 2px solid var(--accent-color);
+		background: color-mix(in srgb, var(--text-color) 4%, transparent);
+		color: var(--text-color);
+		padding: 0.5rem 1rem;
+		margin-inline: 0;
+	}
+
+	blockquote > :last-child {
+		margin-block-end: 0;
+	}
+
+	/* Responsive Images & Media */
+	img {
+		max-width: 100%;
+		height: auto;
+	}
+
+	:is(img, iframe, video):where(
+			.content > *,
+			tiqian-prose > *,
+			p > *,
+			a > *,
+			figure > *
+		) {
+		max-inline-size: 100%;
+	}
+
+	:is(img, video):where(
+			.content > *,
+			tiqian-prose > *,
+			p > *,
+			a > *,
+			figure > *
+		) {
+		block-size: auto;
+	}
+
+	:is(
+			iframe[src*="player.bilibili.com/"],
+			iframe[src*="youtube-nocookie.com/embed/"],
+			iframe[src*="youtube.com/embed/"]
+		) {
+		inline-size: 100%;
+		block-size: auto;
+		aspect-ratio: 16 / 9;
+	}
+
+	figcaption {
+		margin-block-start: 0.35rem;
+		color: var(--secondary-text-color);
+		font-size: 0.875rem;
+	}
+
+	:is(.post-table, .katex-display, pre) {
+		overflow-x: auto;
+	}
+
+	table {
+		border-collapse: collapse;
+	}
+
+	table,
+	th,
+	td {
+		border: 1px dashed var(--secondary-text-color);
+		padding: 10px;
+	}
+
+	.post-table:focus-visible {
+		outline: 2px solid var(--accent-color);
+		outline-offset: 2px;
+	}
+
+	.post-table table {
+		inline-size: 100%;
+		min-inline-size: 32em;
+		border: 0;
+	}
+
+	.post-table :is(th, td) {
+		border: 0;
+		border-block-end: 1px solid var(--border-color);
+		padding: 0.5em 0.75em;
+		vertical-align: top;
+	}
+
+	.post-table th {
+		color: var(--header-color);
+		background: color-mix(in srgb, var(--text-color) 5%, transparent);
+		border-block-end-width: 2px;
+		text-align: start;
+		font-weight: bold;
+	}
+
+	.footnotes {
+		margin-block-start: 2rem;
+		padding-block-start: 1rem;
+		border-block-start: 1px dashed var(--border-color);
+		font-size: 0.9rem;
+		color: var(--secondary-text-color);
+	}
+
+	.footnotes > :first-child {
+		margin-block-start: 0;
+	}
+
+	.footnotes ol {
+		margin-block-end: 0;
+	}
+
+	.spoiler {
+		background-color: var(--text-color);
+		color: var(--text-color);
+		transition:
+			background-color 0.25s ease,
+			color 0.25s ease;
+		width: fit-content;
+		cursor: pointer;
+	}
+
+	.spoiler :is(p, blockquote, code, pre) {
+		color: inherit;
+		background-color: transparent;
+		transition: color 0.25s ease;
+	}
+
+	.spoiler li::marker {
+		color: inherit;
+	}
+
+	.spoiler:hover,
+	.spoiler:focus-visible,
+	.spoiler:focus-within {
+		background-color: color-mix(
+			in srgb,
+			var(--text-color) 12%,
+			var(--bg-color)
+		);
+		color: var(--text-color);
+	}
+
+	.spoiler:focus-visible {
+		outline: 2px solid var(--accent-color);
+		outline-offset: 2px;
+	}
+}
+
+@media screen and (max-width: 480px) {
+	div.content h1:where(.content > *, tiqian-prose > *) {
+		font-size: 1.375rem;
+	}
+}
+
+@media print {
+	div.content .post-table table {
+		min-inline-size: 0;
+	}
+}

@@ -9,6 +9,7 @@ import Statistics from "../components/Statistics.astro";
 import ThemeSwitcher_CSSOnly from "../components/ThemeSwitcher@CSSOnly.astro";
 import ThemeSwitcher from "../components/ThemeSwitcher.astro";
 import { siteConfig } from "../config";
+import contentCss from "../styles/content.css?inline";
 import globalCss from "../styles/global.css?inline";
 
 interface Props {
@@ -59,6 +60,7 @@ const {
     <meta name="viewport" content="width=device-width"/>
     <meta name="generator" content={Astro.generator}/>
     <style is:inline set:html={globalCss}></style>
+    <style is:inline set:html={contentCss}></style>
     <Font cssVariable="--font-mono" preload/>
     <slot name="head" />
     <Meta title={ogTitle} author={author} description={description} ogImage={ogImage}/>

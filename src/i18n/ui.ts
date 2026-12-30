@@ -25,6 +25,11 @@ export const ui = {
 		"article.last_update": "Updated on",
 		"article.word_count": "words",
 		"article.toc": "Table of Contents",
+		"article.warning": "Note",
+		"article.outdated_days":
+			"This article was updated {days} days ago. The content may be outdated.",
+		"article.outdated_generic":
+			"This article was updated a long time ago. The content may be outdated.",
 		"article.reply_via_email": "Reply via Email",
 		"article.reply_via_email.body": "Hi,I would like to reply to your post",
 		"article.back_to_posts": "Back to posts",
@@ -53,6 +58,9 @@ export const ui = {
 		"article.last_update": "编辑于",
 		"article.word_count": "字",
 		"article.toc": "文章目录",
+		"article.warning": "注意",
+		"article.outdated_days": "本文最后更新于 {days} 天前，内容可能已经过时。",
+		"article.outdated_generic": "本文最后更新于较早以前，内容可能已经过时。",
 		"article.reply_via_email": "邮件回复",
 		"article.reply_via_email.body": "您好，我想回复您的文章：",
 		"article.back_to_posts": "返回文章列表",

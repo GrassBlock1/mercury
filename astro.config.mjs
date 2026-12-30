@@ -13,6 +13,7 @@ import partytown from "@astrojs/partytown";
 import satteriKatex from "satteri-katex";
 import { mdastDetectMathPlugin } from "@/plugins/satteri/math-detector.ts";
 import { mdastModifiedTimePlugin } from "@/plugins/satteri/modified-time.mjs";
+import { hastPostTable } from "@/plugins/satteri/post-table.ts";
 import { mdastSpoilerPlugin } from "@/plugins/satteri/spoiler.ts";
 import { mdastReadingTimePlugin } from "@/plugins/satteri/wordcount.js";
 
@@ -52,6 +53,7 @@ export default defineConfig({
 				mdastModifiedTimePlugin,
 				mdastSpoilerPlugin,
 			],
+			hastPlugins: [hastPostTable],
 		}),
 	},
 

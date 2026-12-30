@@ -56,27 +56,34 @@ const { headerImage, cover } = await resolvePostCover(entry, Content);
   ogImage={typeof cover === 'string' ? cover : (cover as { src?: string })?.src}
   author={authors.map((a) => a.name).join(', ')}
 >
-    <article>
-        <h1 class="title">{entry.data.title}</h1>
-            {authors.map((a) => <AuthorInfo data={a} />)}
-        <span class="date">{pubDate}</span>
-        {" "}
-        {new Date(lastUpdated) > new Date(entry.data.date) && <span class="date">({t('article.last_update')} {lastUpdatedDate})</span>}
-        {" "}
-        <span>|</span>{" "}
-        <span class="wordcount">{wordcount.words} {t('article.word_count')}</span>
-        { headerImage && <Image class="cover" width=720 height=480 src={headerImage} alt={`cover of ${entry.data.title}`}  /> }
-        {/* only display ToCs when there are <h2>s */}
-        { headings.some(h => h.depth === 2) && <TableOfContents headings={headings} /> <TableOfContentsButton headings={headings}/>}
-        {entry.data.summary && <p class="summary">{entry.data.summary}</p> }
-        { siteConfig.outdatedCallout.enabled && (siteConfig.noClientJavaScript ? <OutDatedCallOut noscript=true lastUpdatedAt={lastUpdated} /> : <OutDatedCallOut server:defer lastUpdatedAt={lastUpdated} ><OutDatedCallOut noscript lastUpdatedAt={lastUpdated} slot="fallback" ></OutDatedCallOut></OutDatedCallOut>)}
+    <article class="post">
+        <header>
+            <h1 class="title">{entry.data.title}</h1>
+            <div class="post-meta">
+                {authors.map((a) => <AuthorInfo data={a} />)}
+                <time datetime={pubDate}>{pubDate}</time>
+                {lastUpdatedDate > pubDate && <span>{t('article.last_update')} <time datetime={lastUpdatedDate}>{lastUpdatedDate}</time></span>}
+                <span>{wordcount.words} {t('article.word_count')}</span>
+            </div>
+            {entry.data.summary && <p class="summary">{entry.data.summary}</p>}
+            {headerImage && <Image class="cover" layout="full-width" width={900} height={600} sizes="(min-width: 900px) 852px, 100vw" src={headerImage} alt="" />}
+        </header>
+        {headings.some(h => h.depth <= 3) && <><TableOfContents headings={headings} /><TableOfContentsButton headings={headings} /></>}
+        {siteConfig.outdatedCallout.enabled && (
+            <div class="post-notice">
+                {noscript ? <OutDatedCallOut noscript lastUpdatedAt={lastUpdated} label={t('article.warning')} lang={lang} /> :
+                    <OutDatedCallOut server:defer lastUpdatedAt={lastUpdated} label={t('article.warning')} lang={lang}>
+                        <OutDatedCallOut noscript lastUpdatedAt={lastUpdated} label={t('article.warning')} lang={lang} slot="fallback" />
+                    </OutDatedCallOut>}
+            </div>
+        )}
         <div class="content">
             <TiqianProse>
                 <Content />
             </TiqianProse>
         </div>
     </article>
-    <div class="extra-post" style="margin-top: 2rem; border-top: 1px solid var(--border-color); padding-top: 1rem;">
+    <div class="extra-post">
         <CopyRight/>
         <ReplyViaEmail title={entry.data.title} email={authors[0].email} lang={lang} />
         <p><a href="/blog">&larr; {t('article.back_to_posts')}</a></p>
@@ -89,14 +96,55 @@ const { headerImage, cover } = await resolvePostCover(entry, Content);
     </div>
 </BaseLayout>
 <style>
-    p.summary {
-        font-style: italic;
-        color: var(--secondary-text-color);
-        margin: 1rem;
+    .post :is(a, summary):focus-visible {
+        outline: 2px solid var(--accent-color);
+        outline-offset: 2px;
     }
-    img.cover {
-        width: 100%;
-        height: auto;
-        margin: 1rem auto;
+
+    .title { line-height: 1.3; }
+
+    .post-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.25rem 1rem;
+        color: var(--secondary-text-color);
+        font-size: 0.9rem;
+    }
+
+    .summary {
+        color: var(--secondary-text-color);
+        line-height: 1.65;
+        margin-block-start: 1rem;
+    }
+
+    .cover {
+        display: block;
+        inline-size: 100%;
+        max-inline-size: 100%;
+        block-size: auto;
+        margin-block-start: 1.25rem;
+    }
+
+    .content {
+        margin-block: 1.5rem 0;
+    }
+
+    .extra-post {
+        margin-block-start: 2rem;
+        border-block-start: 1px dashed var(--border-color);
+        padding-block-start: 1rem;
+    }
+
+    .extra-post > p {
+        margin-block-end: 0.6rem;
+    }
+
+    .extra-post > h2 {
+        margin-block: 1.5rem 0.75rem;
+        color: var(--header-color);
+    }
+
+    @media screen and (max-width: 480px) {
+        .title { font-size: 1.5rem; }
     }
 </style>

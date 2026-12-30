@@ -10,6 +10,7 @@
 	--header-color: #eceff4;
 	--terminal-green: #a3be8c;
 	--terminal-yellow: #ebcb8b;
+	--font-mono: var(--font-pixel), monospace;
 	--terminal-red: #bf616a;
 }
 
@@ -412,6 +413,10 @@ div.content {
 }
 
 @media (max-width: 480px) {
+	html {
+		padding-inline: 0.5rem;
+	}
+
 	.terminal-path {
 		font-size: 0.9rem;
 	}
@@ -421,7 +426,7 @@ div.content {
 	}
 
 	.content-box {
-		padding: 1rem;
+		padding: 1rem 0.875rem;
 	}
 }
 

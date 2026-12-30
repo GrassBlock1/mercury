@@ -1,48 +1,64 @@
 ---
-const { icon, type = "info" } = Astro.props;
+const { icon, label, type = "info" } = Astro.props;
 ---
 <div class={`callout callout-${type}`}>
     {icon ? <span class="callout-icon">{icon}</span> : <slot name="icon" />}
     <div class="callout-content">
+        {label && <strong class="callout-label">[{label}]</strong>}
         <slot />
     </div>
 </div>
 <style>
     .callout {
         display: flex;
-        align-items: center;
-        padding: 1rem;
+        align-items: flex-start;
+        gap: 0.5rem;
+        padding: 0.625rem 0.875rem;
         margin: 1rem auto;
-        background-color: var(--callout-bg, #f0f0f0);
-        color: var(--callout-text);
+        background: color-mix(in srgb, var(--callout-accent, var(--accent-color)) 8%, var(--bg-color));
+        color: var(--text-color);
     }
 
     .callout-icon {
-        margin-right: 0.5rem;
-        font-size: 1.5rem;
+        font-size: 1.25rem;
+        line-height: 1.4;
     }
 
     .callout-content {
         flex-grow: 1;
+        min-width: 0;
+    }
+
+    .callout-content :global(a) {
+        color: var(--accent-color);
+    }
+
+    .callout-content :global(> :first-child) {
+        margin-block-start: 0;
+    }
+
+    .callout-content :global(> :last-child) {
+        margin-block-end: 0;
+    }
+
+    .callout-label {
+        color: var(--header-color);
+        margin-inline-end: 0.4em;
     }
 
     .callout-info {
-        --callout-bg: #c8c8c8;
-        --callout-text: #2e3440;
+        --callout-accent: var(--accent-color);
     }
 
     .callout-tip {
-        --callout-bg: var(--secondary-color);
-        --callout-text: #2e3440;
+        --callout-accent: var(--terminal-green);
     }
 
     .callout-warning {
-        --callout-bg: var(--terminal-yellow);
-        --callout-text: #2e3440;
+        --callout-accent: var(--terminal-yellow);
     }
 
     .callout-danger {
-        --callout-bg: var(--terminal-red);
-        --callout-text: #111;
+        --callout-accent: var(--terminal-red);
     }
 </style>

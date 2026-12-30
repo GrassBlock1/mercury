@@ -1,10 +1,17 @@
 ---
 import { siteConfig } from "../config";
+import { defaultLocale, useTranslations } from "../i18n/utils";
 import Callout from "./shortcodes/Callout.astro";
 
 const daysBeforeOutdated = siteConfig.outdatedCallout.daysBeforeOutdated || 90;
 
-const { lastUpdatedAt = "", noscript = false } = Astro.props;
+const {
+	lastUpdatedAt = "",
+	noscript = false,
+	label,
+	lang = defaultLocale,
+} = Astro.props;
+const t = useTranslations(lang);
 const lastUpdated = new Date(lastUpdatedAt).getTime();
 const dateNow = Date.now();
 const dateDelta = dateNow - lastUpdated;
@@ -12,12 +19,12 @@ const Day = 1000 * 60 * 60 * 24;
 const daysDelta = Math.round(dateDelta / Day);
 ---
 { ( !noscript && daysDelta >= daysBeforeOutdated ) &&
-    <Callout type="warning" icon="📅">
-        This article was updated {daysDelta} days ago. The content may be outdated.
+    <Callout type="warning" label={label}>
+        {t("article.outdated_days").replace("{days}", String(daysDelta))}
     </Callout>
 }
 { ( noscript && daysDelta >= daysBeforeOutdated ) &&
-    <Callout type="warning" icon="📅">
-        This article was updated a long time ago. The content may be outdated.
+    <Callout type="warning" label={label}>
+        {t("article.outdated_generic")}
     </Callout>
 }

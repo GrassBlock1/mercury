@@ -14,10 +14,10 @@ const { headings } = Astro.props;
 ---
 <div class="contents-button">
     <input type="checkbox" id="contents-toggle" class="contents-toggle" />
-    <label for="contents-toggle" class="contents-label" aria-expanded="false">
+    <label for="contents-toggle" class="contents-label">
         <span class="label-text">{t('widget.contents')}</span>
     </label>
-    <div class="contents-panel" role="dialog" aria-labelledby="contents-toggle">
+    <div class="contents-panel">
         <TOCBase headings={headings}/>
     </div>
 </div>
@@ -73,6 +73,15 @@ const { headings } = Astro.props;
         overflow: auto;
         pointer-events: auto;
         font-size: .9rem;
+    }
+
+    .contents-toggle:focus-visible + .contents-label {
+        outline: 2px solid var(--accent-color);
+        outline-offset: 2px;
+    }
+
+    @media (max-width: 1240px), print {
+        div.contents-button { display: none; }
     }
 
     /* Show panel when checkbox is checked */

@@ -16,16 +16,23 @@ function buildHierarchy(headings: MarkdownHeading[]) {
 	const toc: TocHeading[] = [];
 	const parentHeadings = new Map<number, TocHeading>();
 
-	headings.forEach((h) => {
+	if (headings.length === 0) return toc;
+	const minDepth = Math.min(...headings.map((h) => h.depth));
+
+	for (const h of headings) {
 		const heading: TocHeading = { ...h, subheadings: [] };
 		parentHeadings.set(heading.depth, heading);
-		// Change 2 to 1 if your Markdown includes <h1>
-		if (heading.depth === 2) {
+		if (heading.depth === minDepth) {
 			toc.push(heading);
 		} else {
-			parentHeadings.get(heading.depth - 1)?.subheadings.push(heading);
+			let parent: TocHeading | undefined;
+			for (let d = heading.depth - 1; d >= minDepth; d--) {
+				parent = parentHeadings.get(d);
+				if (parent) break;
+			}
+			(parent ? parent.subheadings : toc).push(heading);
 		}
-	});
+	}
 	return toc;
 }
 
@@ -34,20 +41,20 @@ const toc = buildHierarchy(filteredHeadings);
 <ul class="toc-list">
     {
         toc.map((heading) => (
-                <li class={`depth-${heading.depth}`} style={`margin-left: ${(heading.depth - 1)}rem;`}>
+                <li class={`depth-${heading.depth}`}>
                     <a href={`#${heading.slug}`} aria-label={heading.text || heading.slug}>{heading.text}</a>
                     {
                         heading.subheadings.length > 0 && (
                                     <ul>
                                         {
                                             heading.subheadings.map((subheading) => (
-                                                    <li class={`depth-${subheading.depth}`} style={`margin-left: ${(subheading.depth - 1)}rem;`}>
+                                                    <li class={`depth-${subheading.depth}`}>
                                                         <a href={`#${subheading.slug}`} aria-label={subheading.text || subheading.slug}>{subheading.text}</a>
                                                         {subheading.subheadings.length > 0 && (
                                                                 <ul>
                                                                     {
                                                                         subheading.subheadings.map((subSubheading) => (
-                                                                                <li class={`depth-${subSubheading.depth}`} style={`margin-left: ${(subSubheading.depth - 1)}rem;`}>
+                                                                                <li class={`depth-${subSubheading.depth}`}>
                                                                                     <a href={`#${subSubheading.slug}`} aria-label={subSubheading.text || subSubheading.slug}>{subSubheading.text}</a>
                                                                                 </li>
                                                                         ))
@@ -67,7 +74,15 @@ const toc = buildHierarchy(filteredHeadings);
 <style>
     .toc-list {
         list-style-type: none;
-        padding-left: 0;
+        padding-inline-start: 0.5rem;
+        padding-block-end: 0.5rem;
+    }
+    .toc-list ul {
+        list-style-type: none;
+        padding-inline-start: 1.25rem;
+    }
+    .toc-list li {
+        margin-block-start: 0.25rem;
     }
     .depth-1 {
         font-weight: bold;

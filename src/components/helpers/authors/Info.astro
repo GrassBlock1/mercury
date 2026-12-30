@@ -13,10 +13,10 @@ const authorAvatar = data.avatar
 const authorName = data.name ? data.name : null;
 ---
 {(siteConfig.displayAvatar && data) &&
-        <>
-            {authorAvatar && <Image src={authorAvatar} alt={`avatar of ${authorName}`} width=16 height=16 />}
-            <span>{authorName}</span> | {" "}
-        </>
+        <span>
+            {authorAvatar && <Image src={authorAvatar} alt="" width=16 height=16 />}
+            <span>{authorName}</span>
+        </span>
     }
 <style>
     img + span {

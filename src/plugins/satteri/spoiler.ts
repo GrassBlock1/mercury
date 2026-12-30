@@ -38,7 +38,9 @@ export function mdastSpoilerPlugin(options: SpoilerOptions = {}) {
 					type: nodeType,
 					data: {
 						hName: tagType,
-						hProperties: classNames.length ? { className: classNames } : {},
+						hProperties: classNames.length
+							? { className: classNames, tabIndex: 0 }
+							: { tabIndex: 0 },
 					},
 					children: [{ type: "text", value: match[1] }],
 				});
